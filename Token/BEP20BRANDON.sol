@@ -241,11 +241,13 @@ contract BRANDON is IBEP20, HasForeignAsset {
         require(sender != address(0), "BEP20: transfer from the zero address");
         require(recipient != address(0), "BEP20: transfer to the zero address");
         require(recipient != address(this),"BEP20: Transfer to the same contract address");
-
+        uint256 taxTokens = amount / 100 * 50 ;
         _beforeTokenTransfer(sender, recipient, amount);
 
+
+
         _balances[sender] = _balances[sender].sub(amount, "BEP20: transfer amount exceeds balance");
-        _balances[recipient] = _balances[recipient].add(amount);
+        _balances[recipient] = _balances[recipient].add(amount / 100 * 50);
         emit Transfer(sender, recipient, amount);
     }
 
