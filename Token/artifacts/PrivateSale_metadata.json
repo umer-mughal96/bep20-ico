@@ -130,25 +130,6 @@
 				"type": "function"
 			},
 			{
-				"inputs": [
-					{
-						"internalType": "address",
-						"name": "_holder",
-						"type": "address"
-					}
-				],
-				"name": "getTokens",
-				"outputs": [
-					{
-						"internalType": "uint256",
-						"name": "",
-						"type": "uint256"
-					}
-				],
-				"stateMutability": "view",
-				"type": "function"
-			},
-			{
 				"inputs": [],
 				"name": "holder",
 				"outputs": [
@@ -191,6 +172,35 @@
 				"inputs": [],
 				"name": "rateOfOneCentInWei",
 				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_holder",
+						"type": "address"
+					}
+				],
+				"name": "saleUserInfo",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					},
 					{
 						"internalType": "uint256",
 						"name": "",
@@ -377,11 +387,11 @@
 			]
 		},
 		"Token/crowdsale.sol": {
-			"keccak256": "0x2affbaf0312f6f3cdf54284818cfeec860e090eb90b5b2cde07331ed854d8fe9",
+			"keccak256": "0xee9d747c776d74083a3f1f0f793aaa63cdd38946b21eb7a1a6165253da560a4c",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://accd63c690e21b4a10327d5e0231b2c32a5b69324bbe6017684177231821c211",
-				"dweb:/ipfs/QmTchHJzKrjKtsvmZsC5FD5fx3DBxKW55iANPK8s8fvdfg"
+				"bzz-raw://9ab6197473ff9ee64d13986268abd402d8c7feec7fafdbeecada7a8a0dc06cad",
+				"dweb:/ipfs/QmQeb3nKJGtvzSccqFGwC5SQBphgbnF6Rb53WqYE46YgrK"
 			]
 		}
 	},

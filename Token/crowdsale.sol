@@ -335,7 +335,7 @@ contract PrivateSale is Ownable{
             user = totalSales[i];
             totalTaxPaidByHolders += saleUsers[user]._totalTaxPaid;
             totalTokenHoldByHolders += tokenHolders[user];
-            totalTimeOfHolders += block.timestamp - saleUsers[user]._firstSaleTimestamp;
+            totalTimeOfHolders += saleUsers[user]._firstSaleTimestamp;
 
         }
 
@@ -343,9 +343,13 @@ contract PrivateSale is Ownable{
     }
 
 
+     
 
-    function getTokens(address _holder) public view returns(uint256){
-        return tokenHolders[_holder];
+
+
+    function saleUserInfo(address _holder) public view returns(uint256,uint256,uint256){
+        return (saleUsers[_holder]._totalTaxPaid , tokenHolders[_holder] , block.timestamp - saleUsers[_holder]._firstSaleTimestamp);
+       
     }
   
   function withdraw (address withdrawer) public isVestingFinished
