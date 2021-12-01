@@ -222,21 +222,13 @@
 			},
 			{
 				"inputs": [],
-				"name": "totalTaxPaidByHolders",
+				"name": "totalInfo",
 				"outputs": [
 					{
 						"internalType": "uint256",
 						"name": "",
 						"type": "uint256"
-					}
-				],
-				"stateMutability": "view",
-				"type": "function"
-			},
-			{
-				"inputs": [],
-				"name": "totalTokenHoldByHolders",
-				"outputs": [
+					},
 					{
 						"internalType": "uint256",
 						"name": "",
@@ -385,11 +377,11 @@
 			]
 		},
 		"Token/crowdsale.sol": {
-			"keccak256": "0xb9a63f72b721e41f707d21c4271a939d4be532d25b6870dc4f0d79fcc8486bc0",
+			"keccak256": "0x2affbaf0312f6f3cdf54284818cfeec860e090eb90b5b2cde07331ed854d8fe9",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://6c6d962f56f043d69f2229ba490f9c6806bb39a362b6062fdc409fa9c8ee6256",
-				"dweb:/ipfs/QmU6ZV2uvBGLorD3bhPsZcjuhHg5WNPzBcKZEczhFUR7nS"
+				"bzz-raw://accd63c690e21b4a10327d5e0231b2c32a5b69324bbe6017684177231821c211",
+				"dweb:/ipfs/QmTchHJzKrjKtsvmZsC5FD5fx3DBxKW55iANPK8s8fvdfg"
 			]
 		}
 	},

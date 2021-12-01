@@ -325,29 +325,24 @@ contract PrivateSale is Ownable{
         return 627;
     }
 
-    function totalTaxPaidByHolders() public view returns(uint256){
-        uint256 total;
+    function totalInfo() public view returns(uint256,uint256){
+        uint256 totalTaxPaidByHolders;
+        uint256 totalTokenHoldByHolders;
+        uint256 totalTimeOfHolders;
         address user ;
 
         for(uint256 i = 0 ; i < totalSales.length ; i++){
             user = totalSales[i];
-            total += saleUsers[user]._totalTaxPaid;
+            totalTaxPaidByHolders += saleUsers[user]._totalTaxPaid;
+            totalTokenHoldByHolders += tokenHolders[user];
+            totalTimeOfHolders += block.timestamp - saleUsers[user]._firstSaleTimestamp;
+
         }
 
-        return total;
+        return (totalTaxPaidByHolders,totalTokenHoldByHolders);
     }
 
-        function totalTokenHoldByHolders() public view returns(uint256){
-        uint256 total;
-        address user ;
 
-        for(uint256 i = 0 ; i < totalSales.length ; i++){
-            user = totalSales[i];
-            total += tokenHolders[user];
-        }
-
-        return total;
-    }
 
     function getTokens(address _holder) public view returns(uint256){
         return tokenHolders[_holder];
