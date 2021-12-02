@@ -111,11 +111,11 @@
 	},
 	"sources": {
 		"Token/BEP20BRANDON.sol": {
-			"keccak256": "0x2d04c0a92e25438ab102fd415fc01f835d96558c2a0648668b89a353d860e349",
+			"keccak256": "0x594b1cb5b02cf59a4a2b65047a2a9884fd59e32935dd7dc478ad6464743a86e1",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://9d767414dce32ef8c2ed8cdbca5a43453b76cec1ad6fc64d0d7aeccd2a6799af",
-				"dweb:/ipfs/QmQivAwhq7Jd5kbbPKzdz8JewGX9ZcepcQfqdfKXY5bqrY"
+				"bzz-raw://ac2d238b3ab0f5039a10ac8e49b434eab8ec10949bed13c8176bf1d0db55b49a",
+				"dweb:/ipfs/QmPLzuhyZ28VxDUq8NAm4RfSxZjzjbDJLi7tLcZndNERe3"
 			]
 		},
 		"Token/Ownable.sol": {

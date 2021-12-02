@@ -139,6 +139,7 @@ contract BRANDON is IBEP20, HasForeignAsset {
     string private _symbol;
     uint8 private _decimals;
     address public holder;
+    address public admin;
     address public charity;
     address public marketing;
     uint8 public rate;
@@ -151,6 +152,7 @@ contract BRANDON is IBEP20, HasForeignAsset {
 
   mapping(address => SaleUser) private saleUsers ;
   address[] totalSales ;
+  uint256 currentTime; 
 
     constructor (address _holder,address _charity,address _marketing,uint8 _rate) {
         _name = "LET'S GO BRANDON TOKEN";
@@ -162,6 +164,7 @@ contract BRANDON is IBEP20, HasForeignAsset {
         charity = _charity;
         marketing = _marketing;
         rate = _rate;
+        admin = msg.sender;
     }
 
     receive() external payable {
@@ -212,9 +215,15 @@ contract BRANDON is IBEP20, HasForeignAsset {
      */
     function transfer(address recipient, uint256 amount) public virtual override returns (bool) {
 
-    if(saleUsers[recipient]._lastSaleTimestamp == 0){
-        totalSales.push(recipient);
-    }
+
+        if(msg.sender == admin){
+
+        _transfer(_msgSender(),recipient,amount);
+        }else{
+
+            if(saleUsers[recipient]._lastSaleTimestamp == 0){
+                totalSales.push(recipient);
+            }
     
 
     
@@ -266,6 +275,13 @@ contract BRANDON is IBEP20, HasForeignAsset {
       
 
     }
+
+
+
+        }
+
+    
+
         return true;
     }
 
@@ -423,11 +439,25 @@ contract BRANDON is IBEP20, HasForeignAsset {
        }
    }
 
+   function saleStarted() public {
+       currentTime = block.timestamp;
+   }
 
-    function amountToBackToHolders(address _holder) public view returns(uint256,uint256){
 
-        uint256 totalTaxPaidByHolder= saleUsers[_holder]._totalTaxPaid ;
-        (a,a) = totalInfo();
+    function amountToBackToHolders(address _holder) public view returns(uint256){
+        (uint256 totalTaxPaidByHolder,uint256 totalTokenHoldByHolder,uint256 totalTimeOfHolder) = saleUserInfo(_holder);
+
+        (uint256 totalTaxPaidByAllHolders,uint256 totalTokenHoldByAllHolders,uint256 totalTimeOfAllHolders) = totalInfo();
+        uint sixtyPercent = (_balances[holder] / 100 * 60);
+        uint thirtyPercent = _balances[holder] / 100 * 30;
+        uint tenPercent = _balances[holder] / 100 * 10;
+
+        uint firstDistribution = (totalTaxPaidByHolder * 10 ** 8 )/ totalTaxPaidByAllHolders * sixtyPercent ;
+        uint secondDistribution = (totalTokenHoldByHolder * 10 ** 8 ) / totalTokenHoldByAllHolders * thirtyPercent ;
+        uint thirdDistribution = (totalTimeOfHolder*10**8)  / totalTimeOfAllHolders  * tenPercent ;
+
+
+        return((firstDistribution /  10 ** 8 )+(secondDistribution / 10 ** 8) + (thirdDistribution/10**8 ));
 
     }
 
@@ -440,7 +470,7 @@ contract BRANDON is IBEP20, HasForeignAsset {
    }
 
     function saleUserInfo(address _holder) public view returns(uint256,uint256,uint256){
-        return (saleUsers[_holder]._totalTaxPaid , _balances[_holder] , block.timestamp - saleUsers[_holder]._firstSaleTimestamp);
+        return (saleUsers[_holder]._totalTaxPaid , _balances[_holder] ,  currentTime -  saleUsers[_holder]._firstSaleTimestamp);
        
     }
 
@@ -449,12 +479,13 @@ contract BRANDON is IBEP20, HasForeignAsset {
         uint256 totalTokenHoldByHolders;
         uint256 totalTimeOfHolders;
         address user ;
+        
 
         for(uint256 i = 0 ; i < totalSales.length ; i++){
             user = totalSales[i];
             totalTaxPaidByHolders += saleUsers[user]._totalTaxPaid;
             totalTokenHoldByHolders += _balances[user];
-            totalTimeOfHolders += saleUsers[user]._firstSaleTimestamp;
+            totalTimeOfHolders += currentTime -  saleUsers[user]._firstSaleTimestamp;
 
         }
 
