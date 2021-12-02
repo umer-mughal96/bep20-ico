@@ -6,7 +6,28 @@
 	"output": {
 		"abi": [
 			{
-				"inputs": [],
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_holder",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "_charity",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "_marketing",
+						"type": "address"
+					},
+					{
+						"internalType": "uint8",
+						"name": "_rate",
+						"type": "uint8"
+					}
+				],
 				"stateMutability": "nonpayable",
 				"type": "constructor"
 			},
@@ -107,6 +128,25 @@
 				"inputs": [
 					{
 						"internalType": "address",
+						"name": "_holder",
+						"type": "address"
+					}
+				],
+				"name": "amountToBackToHolders",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
 						"name": "spender",
 						"type": "address"
 					},
@@ -180,6 +220,19 @@
 			},
 			{
 				"inputs": [],
+				"name": "charity",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
 				"name": "decimals",
 				"outputs": [
 					{
@@ -229,6 +282,19 @@
 				"type": "function"
 			},
 			{
+				"inputs": [],
+				"name": "holder",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
 				"inputs": [
 					{
 						"internalType": "address",
@@ -250,6 +316,19 @@
 					}
 				],
 				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "marketing",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
 				"type": "function"
 			},
 			{
@@ -280,12 +359,77 @@
 			},
 			{
 				"inputs": [],
+				"name": "rate",
+				"outputs": [
+					{
+						"internalType": "uint8",
+						"name": "",
+						"type": "uint8"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_holder",
+						"type": "address"
+					}
+				],
+				"name": "saleUserInfo",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
 				"name": "symbol",
 				"outputs": [
 					{
 						"internalType": "string",
 						"name": "",
 						"type": "string"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "totalInfo",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
 					}
 				],
 				"stateMutability": "view",
@@ -425,11 +569,11 @@
 	},
 	"sources": {
 		"Token/BEP20BRANDON.sol": {
-			"keccak256": "0x4eab6b1747aa182f6cb82c1bb70221e4d1f789da9152607271bdfe3b51a8c7eb",
+			"keccak256": "0x2d04c0a92e25438ab102fd415fc01f835d96558c2a0648668b89a353d860e349",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://6debb32108d812f179261fba3fc95142178fbaba0aba669ba397647067895102",
-				"dweb:/ipfs/QmUoetpcHCQD5XRrZTxxUQ62NQwUkbftEDFgX5NE1r7WGm"
+				"bzz-raw://9d767414dce32ef8c2ed8cdbca5a43453b76cec1ad6fc64d0d7aeccd2a6799af",
+				"dweb:/ipfs/QmQivAwhq7Jd5kbbPKzdz8JewGX9ZcepcQfqdfKXY5bqrY"
 			]
 		},
 		"Token/Ownable.sol": {

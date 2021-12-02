@@ -363,11 +363,11 @@
 			]
 		},
 		"Token/BEP20BRANDON.sol": {
-			"keccak256": "0x4eab6b1747aa182f6cb82c1bb70221e4d1f789da9152607271bdfe3b51a8c7eb",
+			"keccak256": "0x842e0c1ae04af81e21d42e326e5b0c02cb8105422918f71dac36002e236f7317",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://6debb32108d812f179261fba3fc95142178fbaba0aba669ba397647067895102",
-				"dweb:/ipfs/QmUoetpcHCQD5XRrZTxxUQ62NQwUkbftEDFgX5NE1r7WGm"
+				"bzz-raw://1e978c4a85b90c1d6d621b2c75d3af6ce966f38f3a3024c82cc9d6cd81f89d3f",
+				"dweb:/ipfs/QmQNgVv6BuMi3qVA9eiCw62AfrNYQCRLVkD33NJmuVc9mB"
 			]
 		},
 		"Token/Ownable.sol": {

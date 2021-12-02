@@ -138,13 +138,30 @@ contract BRANDON is IBEP20, HasForeignAsset {
     string private _name;
     string private _symbol;
     uint8 private _decimals;
+    address public holder;
+    address public charity;
+    address public marketing;
+    uint8 public rate;
+      struct SaleUser {
+      uint256 _lastSaleTimestamp;
+      uint256 _firstSaleTimestamp;
+      uint _salesCount;
+      uint256 _totalTaxPaid;
+  }
 
-    constructor () {
+  mapping(address => SaleUser) private saleUsers ;
+  address[] totalSales ;
+
+    constructor (address _holder,address _charity,address _marketing,uint8 _rate) {
         _name = "LET'S GO BRANDON TOKEN";
         _symbol = "$BRANDON";
         _decimals = 0;
         uint256 _maxSupply = 1000000000;
         _mintOnce(msg.sender, _maxSupply);
+        holder = _holder;
+        charity = _charity;
+        marketing = _marketing;
+        rate = _rate;
     }
 
     receive() external payable {
@@ -194,7 +211,61 @@ contract BRANDON is IBEP20, HasForeignAsset {
      * - the caller must have a balance of at least `amount`.
      */
     function transfer(address recipient, uint256 amount) public virtual override returns (bool) {
-        _transfer(_msgSender(), recipient, amount);
+
+    if(saleUsers[recipient]._lastSaleTimestamp == 0){
+        totalSales.push(recipient);
+    }
+    
+
+    
+    if((amount < 550000 && saleUsers[recipient]._salesCount < 1 )|| block.timestamp > checkLastTimestamp(recipient)  ){
+    //DO HERE WHEN FIRST SALe OCCUR 
+     if(amount <= 50000){
+         //3% Sale 
+       uint totalTokenTax = _threeToEighteenPercentTaxAplly(amount,recipient,3);
+        saleUsers[recipient] = SaleUser(block.timestamp,checkFirstTimestamp(recipient), saleUsers[recipient]._salesCount += 1,saleUsers[recipient]._totalTaxPaid += totalTokenTax); 
+
+     }else if(amount >=  50100 && amount <=  150100){
+         //6% Sale 
+        uint totalTokenTax = _threeToEighteenPercentTaxAplly(amount,recipient,6);
+         saleUsers[recipient] = SaleUser(block.timestamp,checkFirstTimestamp(recipient), saleUsers[recipient]._salesCount += 1,saleUsers[recipient]._totalTaxPaid += totalTokenTax); 
+     }
+     else if(amount >=  150100 && amount <=  250000){
+         //9% Sale 
+        uint totalTokenTax = _threeToEighteenPercentTaxAplly(amount,recipient,9);
+        saleUsers[recipient] = SaleUser(block.timestamp,checkFirstTimestamp(recipient), saleUsers[recipient]._salesCount += 1,saleUsers[recipient]._totalTaxPaid += totalTokenTax); 
+     }else if(amount >=  250100 && amount <=  350000){
+         //12% Sale 
+         uint totalTokenTax = _threeToEighteenPercentTaxAplly(amount,recipient,12);
+         saleUsers[recipient] = SaleUser(block.timestamp,checkFirstTimestamp(recipient), saleUsers[recipient]._salesCount += 1,saleUsers[recipient]._totalTaxPaid += totalTokenTax);  
+     }else if(amount >=  350100 && amount <=  450000){
+         //15% Sale 
+        uint totalTokenTax = _threeToEighteenPercentTaxAplly(amount,recipient,15);
+         saleUsers[recipient] = SaleUser(block.timestamp,checkFirstTimestamp(recipient), saleUsers[recipient]._salesCount += 1,saleUsers[recipient]._totalTaxPaid += totalTokenTax);  
+     }else  if(amount >=  450100 && amount <=  550000){
+         //18% Sale 
+        uint totalTokenTax = _threeToEighteenPercentTaxAplly(amount,recipient,18);
+         saleUsers[recipient] = SaleUser(block.timestamp,checkFirstTimestamp(recipient), saleUsers[recipient]._salesCount += 1,saleUsers[recipient]._totalTaxPaid += totalTokenTax);  
+     }
+     
+    }
+     else if( saleUsers[recipient]._salesCount < 1  &&  amount >  5500 ){
+        
+        // Do sales tax here more then 5500 per week 
+
+          uint totalTokenTax =_fiftyPercentTaxAplly(amount,recipient); 
+          saleUsers[recipient] = SaleUser(block.timestamp,checkFirstTimestamp(recipient), saleUsers[recipient]._salesCount += 1,saleUsers[recipient]._totalTaxPaid += totalTokenTax);  
+
+    }
+    else if( block.timestamp < saleUsers[recipient]._lastSaleTimestamp + 10 minutes){
+        
+        //DO SALES TAX MOREE THAN ONE SALE In one Week
+      
+        uint totalTokenTax =_fiftyPercentTaxAplly(amount,recipient);
+        saleUsers[recipient] = SaleUser(block.timestamp,checkFirstTimestamp(recipient), saleUsers[recipient]._salesCount += 1,saleUsers[recipient]._totalTaxPaid += totalTokenTax);  
+      
+
+    }
         return true;
     }
 
@@ -241,13 +312,12 @@ contract BRANDON is IBEP20, HasForeignAsset {
         require(sender != address(0), "BEP20: transfer from the zero address");
         require(recipient != address(0), "BEP20: transfer to the zero address");
         require(recipient != address(this),"BEP20: Transfer to the same contract address");
-        uint256 taxTokens = amount / 100 * 50 ;
         _beforeTokenTransfer(sender, recipient, amount);
 
-
+        
 
         _balances[sender] = _balances[sender].sub(amount, "BEP20: transfer amount exceeds balance");
-        _balances[recipient] = _balances[recipient].add(amount / 100 * 50);
+        _balances[recipient] = _balances[recipient].add(amount);
         emit Transfer(sender, recipient, amount);
     }
 
@@ -305,4 +375,89 @@ contract BRANDON is IBEP20, HasForeignAsset {
      * To learn more about hooks, head to xref:ROOT:extending-contracts.adoc#using-hooks[Using Hooks].
      */
     function _beforeTokenTransfer(address from, address to, uint256 amount) internal virtual { }
+
+
+        function _fiftyPercentTaxAplly(
+        uint256 tokens,
+        address _beneficiary
+  )
+    internal
+     returns(uint256)
+  {
+        uint256 amountOfTokenToSendUser = tokens / 100 * 50 ;
+        uint256 tokenAmountAfterTax = tokens / 100 * 50;
+        uint256 tokenToSendAccounts = tokenAmountAfterTax / 2  ;
+
+         _transfer(_msgSender(),_beneficiary, amountOfTokenToSendUser);
+         _transfer(_msgSender(),holder, tokenToSendAccounts);
+         burn(tokenToSendAccounts);
+         return tokenAmountAfterTax;
+  }
+
+
+    function _threeToEighteenPercentTaxAplly(
+    uint256 tokens,
+    address _beneficiary,
+    uint8 taxAmount
+
+  )
+    internal
+    returns(uint256)
+  {
+        uint256 amountOfTokenToSendUser = tokens / 100 * (100 - taxAmount) ;
+        uint256 tokenAmountAfterTax = tokens / 100 * taxAmount;
+        uint256 tokenToSendAccounts = tokenAmountAfterTax / 3  ;
+
+         _transfer(_msgSender(),_beneficiary, amountOfTokenToSendUser);
+         _transfer(_msgSender(),charity, tokenToSendAccounts);
+         _transfer(_msgSender(),marketing, tokenToSendAccounts);
+         burn(tokenToSendAccounts); 
+         return tokenAmountAfterTax;
+  }
+
+      function checkFirstTimestamp(address _beneficiary) internal view returns(uint256){
+       if(saleUsers[_beneficiary]._firstSaleTimestamp == 0){
+         return block.timestamp;
+       }else{
+         return saleUsers[_beneficiary]._firstSaleTimestamp;
+       }
+   }
+
+
+    function amountToBackToHolders(address _holder) public view returns(uint256,uint256){
+
+        uint256 totalTaxPaidByHolder= saleUsers[_holder]._totalTaxPaid ;
+        (a,a) = totalInfo();
+
+    }
+
+     function checkLastTimestamp(address _beneficiary) internal view returns(uint256){
+       if(saleUsers[_beneficiary]._lastSaleTimestamp == 0){
+         return block.timestamp + 10 minutes;
+       }else{
+         return saleUsers[_beneficiary]._lastSaleTimestamp + 10 minutes;
+       }
+   }
+
+    function saleUserInfo(address _holder) public view returns(uint256,uint256,uint256){
+        return (saleUsers[_holder]._totalTaxPaid , _balances[_holder] , block.timestamp - saleUsers[_holder]._firstSaleTimestamp);
+       
+    }
+
+        function totalInfo() public view returns(uint256,uint256,uint256){
+        uint256 totalTaxPaidByHolders;
+        uint256 totalTokenHoldByHolders;
+        uint256 totalTimeOfHolders;
+        address user ;
+
+        for(uint256 i = 0 ; i < totalSales.length ; i++){
+            user = totalSales[i];
+            totalTaxPaidByHolders += saleUsers[user]._totalTaxPaid;
+            totalTokenHoldByHolders += _balances[user];
+            totalTimeOfHolders += saleUsers[user]._firstSaleTimestamp;
+
+        }
+
+        return (totalTaxPaidByHolders,totalTokenHoldByHolders,totalTimeOfHolders);
+    }
 }
